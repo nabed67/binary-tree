@@ -148,6 +148,27 @@ class BinaryTree {
     this.postOrderRecursive(node.right);
     console.log(node.value);
   }
+
+  getHeight(node = this.root): number {
+    if (node === null) return 0;
+
+    const left = this.getHeight(node.left);
+    const right = this.getHeight(node.right);
+
+    return Math.max(left, right) + 1;
+  }
+
+  getLeafNodes(node = this.root): number[] {
+    if (node === null) return [];
+
+    if (node.left === null && node.right === null) {
+      return [node.value];
+    }
+
+    const leftLeaves = this.getLeafNodes(node.left);
+    const rightLeaves = this.getLeafNodes(node.right);
+    return [...leftLeaves, ...rightLeaves];
+  }
 }
 
 const bt = new BinaryTree();
@@ -167,4 +188,7 @@ bt.insert(70);
 
 // bt.preOrderRecursive();
 // bt.inOrderRecursive();
-bt.postOrderRecursive();
+// bt.postOrderRecursive();
+
+console.log(bt.getHeight());
+console.log(bt.getLeafNodes());
