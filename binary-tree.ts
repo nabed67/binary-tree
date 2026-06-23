@@ -64,14 +64,37 @@ class BinaryTree {
       }
     }
   }
+
+  preOrder() {
+    if (this.root === null) return;
+
+    const stack = [this.root];
+
+    while (stack.length > 0) {
+      const node = stack.pop()!;
+      console.log(node.value);
+
+      if (node.right) {
+        stack.push(node.right);
+      }
+
+      if (node.left) {
+        stack.push(node.left);
+      }
+    }
+  }
 }
 
 const bt = new BinaryTree();
-bt.insert(1);
-bt.insert(2);
-bt.insert(3);
-bt.insert(4);
-bt.insert(5);
+
+bt.insert(10);
+bt.insert(20);
+bt.insert(30);
+bt.insert(40);
+bt.insert(50);
+bt.insert(60);
+bt.insert(70);
 
 // console.log(bt);
-bt.levelOrder();
+// bt.levelOrder();
+bt.preOrder();

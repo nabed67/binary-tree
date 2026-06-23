@@ -8,3 +8,4 @@ The implementation supports:
 
 - Inserting nodes
 - Traversing the tree in level order
+- Traversing the in pre order
