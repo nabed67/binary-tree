@@ -83,6 +83,47 @@ class BinaryTree {
       }
     }
   }
+
+  inOrder() {
+    if (this.root === null) return;
+
+    let current = this.root;
+    const stack: TreeNode<number>[] = [];
+
+    while (stack.length > 0 || current !== null) {
+      while (current !== null) {
+        stack.push(current);
+        current = current.left!;
+      }
+
+      current = stack.pop()!;
+      console.log(current.value);
+      current = current.right!;
+    }
+  }
+
+  postOrder() {
+    if (this.root === null) return;
+
+    let current = this.root;
+    const stack: TreeNode<number>[] = [];
+    let lastVisited: TreeNode<number> | null = null;
+
+    while (stack.length > 0 || current !== null) {
+      if (current !== null) {
+        stack.push(current);
+        current = current.left!;
+      } else {
+        const peekNode = stack[stack.length - 1];
+        if (peekNode.right !== null && lastVisited !== peekNode.right) {
+          current = peekNode.right;
+        } else {
+          console.log(peekNode.value);
+          lastVisited = stack.pop()!;
+        }
+      }
+    }
+  }
 }
 
 const bt = new BinaryTree();
@@ -97,4 +138,5 @@ bt.insert(70);
 
 // console.log(bt);
 // bt.levelOrder();
-bt.preOrder();
+// bt.preOrder();
+bt.postOrder();
