@@ -124,6 +124,30 @@ class BinaryTree {
       }
     }
   }
+
+  preOrderRecursive(node = this.root) {
+    if (node === null) return;
+
+    console.log(node.value);
+    this.preOrderRecursive(node.left);
+    this.preOrderRecursive(node.right);
+  }
+
+  inOrderRecursive(node = this.root) {
+    if (node === null) return;
+
+    this.inOrderRecursive(node.left);
+    console.log(node.value);
+    this.inOrderRecursive(node.right);
+  }
+
+  postOrderRecursive(node = this.root) {
+    if (node === null) return;
+
+    this.postOrderRecursive(node.left);
+    this.postOrderRecursive(node.right);
+    console.log(node.value);
+  }
 }
 
 const bt = new BinaryTree();
@@ -139,4 +163,8 @@ bt.insert(70);
 // console.log(bt);
 // bt.levelOrder();
 // bt.preOrder();
-bt.postOrder();
+// bt.postOrder();
+
+// bt.preOrderRecursive();
+// bt.inOrderRecursive();
+bt.postOrderRecursive();
