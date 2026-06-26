@@ -11,3 +11,5 @@ The implementation supports:
 - Traversing the tree in pre order
 - Traversing the tree in post order
 - Traversing the tree in in order
+- Get height of tree
+- Get leaf nodes of tree

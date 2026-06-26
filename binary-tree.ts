@@ -46,6 +46,28 @@ class BinaryTree {
     }
   }
 
+  search(value: number): boolean {
+    if (this.root === null) return false;
+
+    const queue = [this.root];
+    while (queue.length > 0) {
+      const node = queue.shift()!;
+
+      if (node.value === value) {
+        return true;
+      }
+
+      if (node.left) {
+        queue.push(node.left);
+      }
+
+      if (node.right) {
+        queue.push(node.right);
+      }
+    }
+    return false;
+  }
+
   levelOrder() {
     if (this.root === null) return;
 
@@ -190,5 +212,8 @@ bt.insert(70);
 // bt.inOrderRecursive();
 // bt.postOrderRecursive();
 
-console.log(bt.getHeight());
-console.log(bt.getLeafNodes());
+// console.log(bt.search(30));
+// console.log(bt.search(100));
+
+// console.log(bt.getHeight());
+// console.log(bt.getLeafNodes());
