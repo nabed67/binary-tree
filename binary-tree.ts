@@ -191,6 +191,18 @@ class BinaryTree {
     const rightLeaves = this.getLeafNodes(node.right);
     return [...leftLeaves, ...rightLeaves];
   }
+
+  getLevelOfNode(value: number, node = this.root, level = 1): number {
+    if (node === null) return 0;
+
+    if (node.value === value) return level;
+
+    const leftLevel = this.getLevelOfNode(value, node.left, level + 1);
+    if (leftLevel !== 0) return leftLevel;
+
+    const rightLevel = this.getLevelOfNode(value, node.right, level + 1);
+    return rightLevel;
+  }
 }
 
 const bt = new BinaryTree();
@@ -217,3 +229,5 @@ bt.insert(70);
 
 // console.log(bt.getHeight());
 // console.log(bt.getLeafNodes());
+
+console.log(bt.getLevelOfNode(50));
